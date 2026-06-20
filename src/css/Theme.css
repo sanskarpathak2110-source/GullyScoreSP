@@ -1,0 +1,164 @@
+/* Theme and Global Variables for GullyScore - Ultra Premium dark theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* HSL Tailored Curated Dark Mode Palette */
+  --bg-dark: #070913;
+  --bg-surface: rgba(13, 20, 38, 0.6);
+  --bg-surface-elevated: rgba(30, 41, 74, 0.75);
+  --bg-surface-solid: #0f172a;
+  
+  --border-color: rgba(255, 255, 255, 0.05);
+  --border-color-hover: rgba(255, 255, 255, 0.12);
+  --border-glow: rgba(26, 140, 255, 0.15);
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  /* Brand/Role Accents - matching logo theme */
+  --primary: #1a8cff;       /* Electric Blue */
+  --primary-glow: rgba(26, 140, 255, 0.18);
+  --secondary: #ffb700;     /* Lightning Gold */
+  --secondary-glow: rgba(255, 183, 0, 0.18);
+  --warning: #ff7700;       /* Sunset Orange */
+  --warning-glow: rgba(255, 119, 0, 0.18);
+  --danger: #e63946;        /* Cricket Ball Red */
+  --danger-glow: rgba(230, 57, 70, 0.18);
+  --accent: #d600ff;        /* Cyber Violet */
+  --accent-glow: rgba(214, 0, 255, 0.18);
+  
+  /* Fonts */
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+  
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, #1a8cff 0%, #e63946 100%);
+  --grad-primary-reverse: linear-gradient(135deg, #e63946 0%, #1a8cff 100%);
+  --grad-dark: radial-gradient(circle at 50% 50%, #0c0f24 0%, #05060e 100%);
+  --grad-card: linear-gradient(145deg, rgba(17, 26, 52, 0.6) 0%, rgba(8, 12, 26, 0.7) 100%);
+  --grad-danger: linear-gradient(135deg, #e63946 0%, #880e4f 100%);
+  --grad-gold: linear-gradient(135deg, #ffb700 0%, #ff5500 100%);
+  --grad-accent: linear-gradient(135deg, #ffb700 0%, #1a8cff 100%);
+  
+  /* Shadows and Blurs */
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 20px var(--primary-glow);
+  --shadow-glow-danger: 0 0 20px var(--danger-glow);
+  --blur-bg: blur(20px);
+  
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-full: 9999px;
+  
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base resets & tap styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  outline-color: var(--primary);
+}
+
+body {
+  background-color: var(--bg-dark);
+  background-image: var(--grad-dark);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+  letter-spacing: -0.1px;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 10% 20%, rgba(0, 255, 136, 0.04) 0%, transparent 40%),
+              radial-gradient(circle at 90% 80%, rgba(0, 176, 255, 0.05) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Animations */
+@keyframes spin3d {
+  0% { transform: rotateY(0deg) scale(1); }
+  50% { transform: rotateY(900deg) scale(1.2); }
+  100% { transform: rotateY(1800deg) scale(1); }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(0, 255, 136, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(0, 255, 136, 0.4);
+  }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Utility Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-surface-elevated);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
